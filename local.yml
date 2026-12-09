@@ -1,6 +1,6 @@
 ---
 - name: Configure web server using Ansible Pull
-  hosts: localhost
+  hosts: chukvm2
   connection: local
   become: false
 
