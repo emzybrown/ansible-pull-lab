@@ -1,0 +1,25 @@
+---
+- name: Configure web server using Ansible Pull
+  hosts: localhost
+  connection: local
+  become: true
+
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Start and enable Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Deploy custom webpage
+      ansible.builtin.copy:
+        content: "Welcome to Ansible Pull!"
+        dest: /var/www/html/index.html
+        mode: '0644'
+
