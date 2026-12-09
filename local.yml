@@ -1,6 +1,6 @@
 ---
 - name: Configure web server using Ansible Pull
-  hosts: localhost
+  hosts: ubuntu
   connection: local
   become: true
 
