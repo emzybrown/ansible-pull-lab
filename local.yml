@@ -2,7 +2,7 @@
 - name: Configure web server using Ansible Pull
   hosts: localhost
   connection: local
-  become: true
+  become: false
 
   tasks:
     - name: Install Nginx
